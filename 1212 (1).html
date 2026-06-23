@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Днём Рождения! 🎉</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F2E9DC;
+    --paper-deep: #E9DCC6;
+    --ink: #3D2B1F;
+    --ink-soft: #6B5645;
+    --terracotta: #C97D5D;
+    --gold: #B8923F;
+    --sage: #7A8B6F;
+    --polaroid: #FFFDF8;
+    --shadow: rgba(61, 43, 31, 0.25);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(184, 146, 63, 0.07), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(122, 139, 111, 0.07), transparent 40%);
+    color: var(--ink);
+    font-family: 'Nunito Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* subtle paper texture */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(61,43,31,0.015) 0px, transparent 1px, transparent 2px, rgba(61,43,31,0.015) 3px),
+      repeating-linear-gradient(90deg, rgba(61,43,31,0.012) 0px, transparent 1px, transparent 2px, rgba(61,43,31,0.012) 3px);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    padding: 90px 24px 70px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-tape {
+    position: absolute;
+    top: 18px;
+    width: 130px;
+    height: 36px;
+    background: rgba(201, 125, 93, 0.35);
+    border: 1px solid rgba(201, 125, 93, 0.5);
+    box-shadow: 0 2px 4px rgba(61,43,31,0.15);
+  }
+  .hero-tape.left { left: -20px; transform: rotate(-35deg); }
+  .hero-tape.right { right: -20px; transform: rotate(35deg); }
+
+  .hero .eyebrow {
+    font-family: 'Caveat', cursive;
+    font-size: 1.6rem;
+    color: var(--terracotta);
+    font-weight: 600;
+    display: inline-block;
+    transform: rotate(-2deg);
+    margin-bottom: 6px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(2.4rem, 7vw, 5rem);
+    margin: 0 0 18px;
+    line-height: 1.08;
+    color: var(--ink);
+  }
+
+  .hero h1 .accent {
+    color: var(--terracotta);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .hero .sub {
+    max-width: 560px;
+    margin: 0 auto;
+    font-size: 1.15rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+
+  .hero .signature {
+    margin-top: 26px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    color: var(--sage);
+    transform: rotate(1deg);
+  }
+
+  .scallop {
+    width: 100%;
+    height: 28px;
+    display: block;
+    margin-top: -2px;
+  }
+
+  /* ===== ALBUM SECTION ===== */
+  .album {
+    position: relative;
+    z-index: 1;
+    padding: 10px 6vw 100px;
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+
+  .album-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .album-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+
+  .album-header p {
+    color: var(--ink-soft);
+    font-size: 1rem;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .divider {
+    width: 90px;
+    height: 2px;
+    background: var(--gold);
+    opacity: 0.5;
+    margin: 18px auto 0;
+    border-radius: 2px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 38px 30px;
+  }
+
+  @media (max-width: 880px) {
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 30px 20px; }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; max-width: 360px; margin: 0 auto; }
+  }
+
+  .polaroid {
+    background: var(--polaroid);
+    padding: 14px 14px 50px;
+    box-shadow: 0 10px 24px var(--shadow), 0 2px 6px rgba(61,43,31,0.12);
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, z-index 0s;
+    will-change: transform;
+  }
+
+  .polaroid:nth-child(6n+1) { transform: rotate(-3deg); }
+  .polaroid:nth-child(6n+2) { transform: rotate(2deg); }
+  .polaroid:nth-child(6n+3) { transform: rotate(-1.5deg); }
+  .polaroid:nth-child(6n+4) { transform: rotate(3deg); }
+  .polaroid:nth-child(6n+5) { transform: rotate(-2.5deg); }
+  .polaroid:nth-child(6n+6) { transform: rotate(1.5deg); }
+
+  .polaroid:hover {
+    transform: rotate(0deg) scale(1.05) translateY(-6px);
+    box-shadow: 0 22px 38px var(--shadow), 0 4px 10px rgba(61,43,31,0.15);
+    z-index: 5;
+  }
+
+  .pin {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #E08A63, var(--terracotta) 70%);
+    box-shadow: 0 3px 5px rgba(61,43,31,0.4);
+    z-index: 2;
+  }
+
+  .thumb-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #2a2a2a;
+    overflow: hidden;
+  }
+
+  .thumb-wrap img,
+  .thumb-wrap video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: saturate(0.92) contrast(1.02);
+  }
+
+  .play-btn {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .play-btn svg {
+    width: 52px;
+    height: 52px;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
+    transition: transform 0.25s ease;
+  }
+
+  .polaroid:hover .play-btn svg { transform: scale(1.12); }
+
+  .caption {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: 'Caveat', cursive;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--ink);
+    padding: 0 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* empty state card (instructions placeholder) */
+  .empty-note {
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    margin-top: 50px;
+    line-height: 1.7;
+  }
+  .empty-note code {
+    background: var(--paper-deep);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+  }
+
+  /* ===== MODAL ===== */
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 20, 14, 0.86);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .modal.open { display: flex; }
+
+  .modal-inner {
+    width: 100%;
+    max-width: 920px;
+    background: var(--polaroid);
+    padding: 16px 16px 22px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    position: relative;
+  }
+
+  .modal-video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+  .modal-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .modal-caption {
+    text-align: center;
+    font-family: 'Caveat', cursive;
+    font-size: 1.6rem;
+    color: var(--ink);
+    margin-top: 14px;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: -18px;
+    right: -18px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    color: #fff;
+    border: 3px solid var(--paper);
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-close:hover { background: #b56847; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center;
+    padding: 40px 20px 60px;
+    color: var(--ink-soft);
+    font-family: 'Caveat', cursive;
+    font-size: 1.3rem;
+  }
+
+  footer .heart { color: var(--terracotta); }
+
+  /* focus visibility */
+  .polaroid:focus-visible, .modal-close:focus-visible {
+    outline: 3px solid var(--sage);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="hero-tape left"></span>
+  <span class="hero-tape right"></span>
+  <span class="eyebrow">наш альбом воспоминаний</span>
+  <h1>С Днём Рождения,<br><span class="accent">Саша!</span></h1>
+  <p class="sub">Мы собрали для тебя видео — моменты, и просто хорошее время вместе.</p>
+  <p class="signature">с любовью, твои друзья ✦</p>
+</header>
+
+<main class="album">
+  <div class="album-header">
+    <h2>Видео на память</h2>
+    <p>Каждая карточка — это маленькое воспоминание. Кликни, чтобы посмотреть.</p>
+    <div class="divider"></div>
+  </div>
+
+  <div class="grid" id="videoGrid"></div>
+
+  <p class="empty-note" id="emptyNote" style="display:none;">
+    Пока здесь пусто — добавь ссылки на видео в массив <code>videos</code> внутри файла (в самом низу страницы, секция &lt;script&gt;).
+  </p>
+</main>
+
+<div class="modal" id="modal">
+  <div class="modal-inner">
+    <button class="modal-close" id="modalClose" aria-label="Закрыть">✕</button>
+    <div class="modal-video" id="modalVideo"></div>
+    <p class="modal-caption" id="modalCaption"></p>
+  </div>
+</div>
+
+<footer>сделано с заботой, специально для тебя <span class="heart">♥</span></footer>
+
+<script>
+  const videos = [
+    { url: "https://i.imgur.com/zgxEa6N.mp4", caption: "" },
+    { url: "https://i.imgur.com/JE7oBxt.mp4", caption: "" },
+    { url: "https://i.imgur.com/zFFyyVr.mp4", caption: "" },
+    { url: "https://i.imgur.com/2kO8kf8.mp4", caption: "" },
+        { url: "https://i.imgur.com/CfiYkqS.mp4", caption: "" },
+            { url: "https://i.imgur.com/T44WR3w.mp4", caption: " " },
+                { url: "https://i.imgur.com/mFB0br3.mp4", caption: "" },
+                    { url: "https://i.imgur.com/PoOxsjB.mp4", caption: "" },
+                        { url: "https://i.imgur.com/GI3JVRj.mp4", caption: "" },
+                            { url: "https://i.imgur.com/LjDrFkc.mp4", caption: "" },
+                                { url: "https://i.imgur.com/Zg432i0.mp4", caption: "" },
+                                    { url: "https://i.imgur.com/o8NIHom.mp4", caption: "" },
+                                        { url: "https://i.imgur.com/IkASNeh.mp4", caption: "" },
+                                            { url: "https://i.imgur.com/6Ui9kfY.mp4", caption: "" },
+                                                { url: "https://i.imgur.com/rxQGK0p.mp4", caption: "" },
+                                                    { url: "https://i.imgur.com/NuhbwHz.mp4", caption: "" },
+                                                        { url: "https://i.imgur.com/395R8rJ.mp4", caption: "" },
+                                                            { url: "https://i.imgur.com/xFkK2HZ.mp4", caption: "" },
+                                                                { url: "https://i.imgur.com/D23054U.mp4", caption: "" },
+                                                                    { url: "https://i.imgur.com/5oIwiva.mp4", caption: "" },
+                                                                    { url: "https://i.imgur.com/qsQ4mIO.mp4", caption: "" },
+                                                                    { url: "https://i.imgur.com/MnbPv8T.mp4", caption: "" },
+                                                                    { url: "https://i.imgur.com/ly9p6if.mp4", caption: "" },
+                                                                    { url: "https://i.imgur.com/SXTXwjd.mp4", caption: "" },
+                                                                    { url: "https://i.imgur.com/zLXUTgw.mp4", caption: "" },
+                                                                    { url: "https://i.imgur.com/H4UKNdG.mp4", caption: "" },
+                                                                    { url: "https://i.imgur.com/kQYGgJx.mp4", caption: "" },
+
+                                                                    
+  ];
+
+  function normalizeUrl(url) {
+    // imgur иногда даёт .gifv — реальный файл лежит как .mp4
+    return url.replace(/\.gifv$/i, '.mp4');
+  }
+
+  const grid = document.getElementById('videoGrid');
+  const emptyNote = document.getElementById('emptyNote');
+  const modal = document.getElementById('modal');
+  const modalVideo = document.getElementById('modalVideo');
+  const modalCaption = document.getElementById('modalCaption');
+  const modalClose = document.getElementById('modalClose');
+
+  if (videos.length === 0) {
+    emptyNote.style.display = 'block';
+  }
+
+  videos.forEach((v, i) => {
+    const src = normalizeUrl(v.url);
+    const isGif = /\.gif$/i.test(src);
+
+    const card = document.createElement('div');
+    card.className = 'polaroid';
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', 'Открыть видео: ' + (v.caption || 'без названия'));
+
+    const mediaTag = isGif
+      ? `<img src="${src}" alt="${v.caption || 'видео'}" loading="lazy">`
+      : `<video src="${src}" muted loop playsinline preload="metadata"></video>`;
+
+    card.innerHTML = `
+      <span class="pin"></span>
+      <div class="thumb-wrap">
+        ${mediaTag}
+        <div class="play-btn">
+          <svg viewBox="0 0 68 48"><path d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.49,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.49,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.64-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z" fill="#1f1f1f" opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg>
+        </div>
+      </div>
+      <div class="caption">${v.caption || ''}</div>
+    `;
+
+    // лёгкое превью-воспроизведение при наведении (без звука)
+    if (!isGif) {
+      const vidEl = card.querySelector('video');
+      card.addEventListener('mouseenter', () => { vidEl.play().catch(()=>{}); });
+      card.addEventListener('mouseleave', () => { vidEl.pause(); vidEl.currentTime = 0; });
+    }
+
+    function openModal() {
+      if (isGif) {
+        modalVideo.innerHTML = `<img src="${src}" alt="${v.caption || ''}" style="width:100%;height:100%;object-fit:contain;background:#000;">`;
+      } else {
+        modalVideo.innerHTML = `<video src="${src}" controls playsinline style="width:100%;height:100%;object-fit:contain;background:#000;"></video>`;
+        modalVideo.querySelector('video').play().catch(() => {});
+      }
+      modalCaption.textContent = v.caption || '';
+      modal.classList.add('open');
+    }
+
+    card.addEventListener('click', openModal);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(); }
+    });
+
+    grid.appendChild(card);
+  });
+
+  function closeModal() {
+    modal.classList.remove('open');
+    modalVideo.innerHTML = '';
+  }
+
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+</script>
+
+</body>
+</html>
